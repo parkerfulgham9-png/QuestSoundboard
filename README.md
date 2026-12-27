@@ -1,35 +1,38 @@
 # QuestSoundboard
 
-An experimental JavaScript-only Revenge plugin for Discord on Meta Quest.
+Experimental Revenge plugin for Discord on Meta Quest.
 
-## Version 0.3.0
+## Version 0.3.1
 
 Implemented:
 - Persistent QuestSoundboard settings.
-- A sound-slot manager that lets you add, name, save, and remove up to 24 sound entries.
-- A separate Voice Mod Tuna settings group.
-- Updated build-and-publish workflow using the official Revenge plugin template.
+- A sound-slot manager for up to 24 saved sound names.
+- Separate Voice Mod Tuna settings.
+- Native Android local speaker test tone using Android ToneGenerator.
+- Build workflow packages the JavaScript bundle and native plugin JAR through the official Revenge template.
 
 Not implemented or device-verified:
-- Importing MP3 files through Android's document picker.
-- Decoding or playing imported MP3 audio.
-- Floating iPhone-style launcher or Discord voice-channel detection.
-- Mixing soundboard audio into Discord's outgoing microphone stream.
+- MP3 file picker, importing, storage, decoding, and playback.
+- Floating iPhone-style launcher and Discord voice-channel detection.
+- Mixing audio into Discord's outgoing microphone stream.
 - Live voice modulation / DSP.
-- Native Android audio capture, playback, or microphone routing.
+- Native microphone capture/injection or virtual microphone.
+- Quest 3S runtime compatibility testing.
 
-The saved sound slots in 0.3.0 are names only. They are not playable sounds. The Voice Mod Tuna switches are settings only. A JavaScript-only plugin cannot create a virtual microphone or inject audio into Discord's mic stream without a supported native audio path. The native implementation and Quest 3S compatibility remain unverified.
+The test tone is a short beep played locally through the Quest's Android audio output. It is not a soundboard clip, does not alter your voice, and is not sent to Discord. Saved sound slots are labels only. Voice Mod Tuna remains a settings section, not a working voice changer.
 
-## Build and publishing
+JavaScript-only plugins cannot create a system virtual microphone. Microphone mixing requires a separate, supported native audio-routing implementation and device-specific testing; this repository does not claim that capability.
 
-GitHub Actions builds the plugin with the official Revenge plugin template and publishes a static repository catalog (index.json) plus a packaged ZIP in pool/.
+## Build and install
 
-Repository catalog:
-https://parkerfulgham9-png.github.io/QuestSoundboard/index.json
+GitHub Actions builds the plugin using the official Revenge plugin template and publishes a static repository catalog and ZIP package.
 
-Use the ZIP with Revenge's Install from file feature, or add the repository catalog URL in Revenge's plugin repository settings.
+Repository catalog: https://parkerfulgham9-png.github.io/QuestSoundboard/index.json
 
-Official docs:
+Install the ZIP through Revenge's Install from file option in repository settings, or add the catalog URL in plugin repository settings.
+
+Official documentation:
 - https://revenge.palmdevs.me/docs/plugin-development/getting-started/the-plugin-template/
 - https://revenge.palmdevs.me/docs/plugin-development/getting-started/testing-your-plugin/
 - https://revenge.palmdevs.me/docs/plugin-development/getting-started/publishing-your-plugin/
+- https://revenge.palmdevs.me/docs/plugin-development/api-reference/native/
