@@ -1,3 +1,5 @@
+import { Design } from '@revenge-mod/discord/design'
+
 interface Settings {
   showPhoneLauncher: boolean
   enableSoundboardUi: boolean
