@@ -4,7 +4,7 @@
   "name": "QuestSoundboard",
   "description": "QuestSoundboard UI prototype with soundboard and Voice Mod Tuna settings.",
   "author": "Parker",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "dependencies": {
     "revenge.api": { "version": ">=1" },
     "discord": { "version": "*" }
