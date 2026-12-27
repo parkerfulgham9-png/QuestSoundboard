@@ -1,42 +1,35 @@
 # QuestSoundboard
 
-QuestSoundboard is an experimental Revenge plugin source project for Discord on Meta Quest.
+An experimental JavaScript-only Revenge plugin for Discord on Meta Quest.
 
-## Current source status
+## Version 0.3.0
 
-Version: 0.2.0
+Implemented:
+- Persistent QuestSoundboard settings.
+- A sound-slot manager that lets you add, name, save, and remove up to 24 sound entries.
+- A separate Voice Mod Tuna settings group.
+- Updated build-and-publish workflow using the official Revenge plugin template.
 
-The source currently contains:
-- QuestSoundboard settings group.
-- Placeholder launcher and soundboard toggles.
-- A separate **Voice Mod Tuna** settings group.
-
-The plugin source files are located at:
-- `plugins/quest-soundboard/manifest.json`
-- `plugins/quest-soundboard/js/index.tsx`
-
-## Not implemented / not verified
-
-This is **not a finished soundboard and not an installable plugin ZIP**. These features still need implementation and device testing:
-- Floating iPhone-style launcher that appears only while in a Discord voice channel.
-- Importing, listing, storing, playing, and stopping user MP3 files.
+Not implemented or device-verified:
+- Importing MP3 files through Android's document picker.
+- Decoding or playing imported MP3 audio.
+- Floating iPhone-style launcher or Discord voice-channel detection.
 - Mixing soundboard audio into Discord's outgoing microphone stream.
-- Actual voice-effect DSP and live voice transformation.
-- Native Android audio capture/injection or microphone routing on Quest 3S.
+- Live voice modulation / DSP.
+- Native Android audio capture, playback, or microphone routing.
 
-A JavaScript-only Revenge plugin cannot create a system virtual microphone by itself. A native Android audio path and a supported way to feed Discord's microphone are required; Quest 3S compatibility has not been established. **Voice Mod Tuna is currently a settings UI only**, not a working voice changer.
+The saved sound slots in 0.3.0 are names only. They are not playable sounds. The Voice Mod Tuna switches are settings only. A JavaScript-only plugin cannot create a virtual microphone or inject audio into Discord's mic stream without a supported native audio path. The native implementation and Quest 3S compatibility remain unverified.
 
-## Build and install
+## Build and publishing
 
-This repository contains source files, not an installable plugin ZIP. Add the plugin folder to a full copy of the official Revenge plugin template and follow that template's current build/package instructions. Do not assume a task name or artifact path without checking the template version.
+GitHub Actions builds the plugin with the official Revenge plugin template and publishes a static repository catalog (index.json) plus a packaged ZIP in pool/.
 
-Official documentation:
-- [Plugin template](https://revenge.palmdevs.me/docs/plugin-development/getting-started/the-plugin-template/)
-- [Testing and Install from file](https://revenge.palmdevs.me/docs/plugin-development/getting-started/testing-your-plugin/)
-- [Publishing](https://revenge.palmdevs.me/docs/plugin-development/getting-started/publishing-your-plugin/)
+Repository catalog:
+https://parkerfulgham9-png.github.io/QuestSoundboard/index.json
 
-A raw GitHub source-repository URL is not itself a Revenge plugin repository URL. Use Revenge's **Install from file** option only with a ZIP produced by the official packaging toolchain.
+Use the ZIP with Revenge's Install from file feature, or add the repository catalog URL in Revenge's plugin repository settings.
 
-## Repository visibility
-
-Change visibility in GitHub: **Settings → General → Danger Zone → Change repository visibility**. Check that no private information or secrets are committed before making the repository public.
+Official docs:
+- https://revenge.palmdevs.me/docs/plugin-development/getting-started/the-plugin-template/
+- https://revenge.palmdevs.me/docs/plugin-development/getting-started/testing-your-plugin/
+- https://revenge.palmdevs.me/docs/plugin-development/getting-started/publishing-your-plugin/
