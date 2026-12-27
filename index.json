@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "name": "Parker's Quest Plugins",
+  "description": "QuestSoundboard for Discord on Meta Quest.",
+  "plugins": {
+    "dev.parker.quest-soundboard": {
+      "name": "QuestSoundboard",
+      "description": "QuestSoundboard sound-slot manager with a native local audio preview and Voice Mod Tuna settings prototype for Discord on Meta Quest.",
+      "author": "Parker",
+      "channels": {
+        "latest": "0.3.1"
+      },
+      "versions": {
+        "0.3.1": {
+          "url": "https://parkerfulgham9-png.github.io/QuestSoundboard/pool/dev.parker.quest-soundboard@0.3.1.zip",
+          "sha256": "1a223ac082c2d5a35d47fa6848c2b075d06e53e404b13f4158b5426813e5abb4",
+          "size": 2638,
+          "dependencies": {
+            "revenge.api": {
+              "version": ">=1.2.1 <2"
+            },
+            "discord": {
+              "version": "*"
+            }
+          }
+        }
+      }
+    }
+  }
+}
