@@ -61,7 +61,7 @@ jobs:
           PAGES_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
         run: |
           mkdir -p public/pool
-          cp build/dist/dev.parker.quest-soundboard@0.2.0.zip public/pool/
+          cp build/dist/*.zip public/pool/
           bun run generate-index --dist public/pool --base-url "$PAGES_URL/pool" --out public/index.json
           cp repo.config.json public/repo.config.json
           echo "Built repository index:"
