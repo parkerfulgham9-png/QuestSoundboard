@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "id": "dev.parker.quest-soundboard",
+  "name": "QuestSoundboard",
+  "description": "Quest-friendly Discord soundboard interface prototype with a Voice Mod Tuner panel.",
+  "author": "Parker",
+  "version": "0.2.0",
+  "dependencies": {
+    "revenge.api": {
+      "version": ">=1 <2"
+    },
+    "discord": {
+      "version": "*"
+    }
+  },
+  "dist": {
+    "script": "index.js"
+  }
+}
