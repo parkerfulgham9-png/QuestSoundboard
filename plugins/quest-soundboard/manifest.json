@@ -2,12 +2,16 @@
   "format": 1,
   "id": "dev.parker.quest-soundboard",
   "name": "QuestSoundboard",
-  "description": "QuestSoundboard UI prototype with soundboard and Voice Mod Tuna settings.",
+  "description": "QuestSoundboard sound-slot manager and Voice Mod Tuna settings prototype for Discord on Meta Quest.",
   "author": "Parker",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "dependencies": {
-    "revenge.api": { "version": ">=1" },
-    "discord": { "version": "*" }
+    "revenge.api": {
+      "version": ">=1"
+    },
+    "discord": {
+      "version": "*"
+    }
   },
   "dist": {
     "script": "index.js"
