@@ -1,37 +1,38 @@
 # QuestSoundboard
 
-Private Revenge plugin source project for Discord on Meta Quest.
+QuestSoundboard is an experimental Revenge plugin source project for Discord on Meta Quest.
 
-## Source version: 0.2.0
+## Current source status
 
-The plugin is organized using the official Revenge template conventions:
+Version: 0.2.0
 
-- `plugins/dev.parker.quest-soundboard/manifest.json`
-- `plugins/dev.parker.quest-soundboard/tsconfig.json`
-- `plugins/dev.parker.quest-soundboard/js/index.tsx`
+This project currently contains a settings UI prototype with:
+- QuestSoundboard settings group.
+- Placeholder launcher and soundboard toggles.
+- A separate **Voice Mod Tuner** settings group.
 
-The settings UI includes a QuestSoundboard section and a separate **Voice Mod Tuner** settings section.
+## Not implemented / not verified
 
-## Not implemented yet
+This is **not a finished soundboard and not an installable plugin ZIP**. The following still require implementation and device testing:
+- Floating iPhone-style launcher that appears only while in a Discord voice channel.
+- Importing, listing, storing, playing, and stopping user MP3 files.
+- Mixing soundboard audio into Discord's outgoing microphone stream.
+- Actual voice-effect DSP and live voice transformation.
+- Native Android audio capture/injection or microphone routing on Quest 3S.
 
-This is not a finished soundboard or voice changer. These features still need implementation and testing:
+A JavaScript-only Revenge plugin cannot create a system virtual microphone by itself. A native Android audio path and a supported way to feed Discord's microphone are required; Quest 3S compatibility is not established. The Voice Mod Tuner in this source is currently a settings UI only.
 
-- Floating iPhone-style launcher that appears only in a Discord voice channel.
-- Importing and storing custom MP3 files.
-- Sound playback and mixing into Discord's outgoing microphone.
-- Actual voice effects/tuning DSP.
-- Native Android virtual-microphone routing on Quest 3S.
+## Correct Revenge build workflow
 
-A JavaScript plugin cannot by itself create an Android virtual microphone or guarantee that processed audio reaches Discord's mic stream. That would require a separately engineered native Android audio path, and Quest 3S compatibility has not been verified.
+The official Revenge plugin template is a monorepo with root Gradle/CLI configuration. Add this plugin folder to a full copy of that template, then build it with the template's packaging task. For a folder named `quest-soundboard`, the task is `./gradlew packageQuestSoundboard`. The resulting ZIP is written to `build/dist/`.
 
-## Build and install
+Official docs:
+- [Plugin template and packaging](https://revenge.palmdevs.me/docs/plugin-development/getting-started/the-plugin-template/)
+- [Testing and Install from file](https://revenge.palmdevs.me/docs/plugin-development/getting-started/testing-your-plugin/)
+- [Publishing](https://revenge.palmdevs.me/docs/plugin-development/getting-started/publishing-your-plugin/)
 
-The source files in this repository are not an installable ZIP. The official Revenge plugin template/toolchain must bundle the TypeScript and package the manifest into a ZIP. Official instructions:
+A raw GitHub source URL is not a Revenge plugin repository URL. To install a built ZIP, use Revenge's Plugins repository settings and choose **Install from file**.
 
-- Template layout and packaging: https://revenge.palmdevs.me/docs/plugin-development/getting-started/the-plugin-template/
-- Testing and Install from file: https://revenge.palmdevs.me/docs/plugin-development/getting-started/testing-your-plugin/
-- Publishing and repository index: https://revenge.palmdevs.me/docs/plugin-development/getting-started/publishing-your-plugin/
+## Privacy
 
-Revenge repositories serve an `index.json` plus packaged ZIP artifacts; a GitHub source-repository URL is not itself a plugin repository URL. To test a ZIP, use Settings > Revenge > Plugins > repository settings gear > Advanced > Install from file.
-
-This GitHub repository is intentionally private. Do not make it public without the owner's explicit request.
+Repository visibility is managed in GitHub repository Settings > General > Danger Zone. Do not publish secrets, tokens, or private personal information.
