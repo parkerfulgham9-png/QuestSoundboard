@@ -3,14 +3,14 @@ import { Design } from '@revenge-mod/discord/design'
 interface Settings {
   showPhoneLauncher: boolean
   enableSoundboardUi: boolean
-  voiceModTunerEnabled: boolean
+  voiceModTunaEnabled: boolean
   voiceEffectPreviewEnabled: boolean
 }
 
 const defaults: Settings = {
   showPhoneLauncher: true,
   enableSoundboardUi: true,
-  voiceModTunerEnabled: false,
+  voiceModTunaEnabled: false,
   voiceEffectPreviewEnabled: false,
 }
 
@@ -48,11 +48,11 @@ export default plugin<{ jsonStorage: Settings }>({
           />
         </TableRowGroup>
 
-        <TableRowGroup title="Voice Mod Tuner">
+        <TableRowGroup title="Voice Mod Tuna">
           <TableSwitchRow
-            label="Enable Voice Mod Tuner (settings only)"
-            value={settings.voiceModTunerEnabled}
-            onValueChange={(value: boolean) => update({ voiceModTunerEnabled: value })}
+            label="Enable Voice Mod Tuna (settings only)"
+            value={settings.voiceModTunaEnabled}
+            onValueChange={(value: boolean) => update({ voiceModTunaEnabled: value })}
           />
           <TableSwitchRow
             label="Enable voice effect preview (not implemented yet)"

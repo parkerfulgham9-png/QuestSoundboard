@@ -9,7 +9,7 @@ Version: 0.2.0
 The source currently contains:
 - QuestSoundboard settings group.
 - Placeholder launcher and soundboard toggles.
-- A separate **Voice Mod Tuner** settings group.
+- A separate **Voice Mod Tuna** settings group.
 
 The plugin source files are located at:
 - `plugins/quest-soundboard/manifest.json`
@@ -24,7 +24,7 @@ This is **not a finished soundboard and not an installable plugin ZIP**. These f
 - Actual voice-effect DSP and live voice transformation.
 - Native Android audio capture/injection or microphone routing on Quest 3S.
 
-A JavaScript-only Revenge plugin cannot create a system virtual microphone by itself. A native Android audio path and a supported way to feed Discord's microphone are required; Quest 3S compatibility has not been established. **Voice Mod Tuner is currently a settings UI only**, not a working voice changer.
+A JavaScript-only Revenge plugin cannot create a system virtual microphone by itself. A native Android audio path and a supported way to feed Discord's microphone are required; Quest 3S compatibility has not been established. **Voice Mod Tuna is currently a settings UI only**, not a working voice changer.
 
 ## Build and install
 

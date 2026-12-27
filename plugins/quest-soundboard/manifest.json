@@ -2,7 +2,7 @@
   "format": 1,
   "id": "dev.parker.quest-soundboard",
   "name": "QuestSoundboard",
-  "description": "QuestSoundboard UI prototype with soundboard and Voice Mod Tuner settings.",
+  "description": "QuestSoundboard UI prototype with soundboard and Voice Mod Tuna settings.",
   "author": "Parker",
   "version": "0.2.0",
   "dependencies": {
