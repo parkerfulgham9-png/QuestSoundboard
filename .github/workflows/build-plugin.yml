@@ -1,0 +1,76 @@
+name: Build and publish QuestSoundboard
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "plugins/quest-soundboard/**"
+      - ".github/workflows/build-plugin.yml"
+      - "repo.config.json"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: quest-soundboard-publish
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out this project
+        uses: actions/checkout@v4
+        with:
+          path: source
+
+      - name: Check out the official Revenge plugin template
+        uses: actions/checkout@v4
+        with:
+          repository: revenge-mod/revenge-plugin-template
+          ref: main
+          path: template
+
+      - name: Add QuestSoundboard to the official build template
+        run: |
+          mkdir -p template/plugins
+          cp -a source/plugins/quest-soundboard template/plugins/quest-soundboard
+          cp source/repo.config.json template/repo.config.json
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+
+      - name: Set up Java 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "25"
+
+      - name: Install template dependencies
+        working-directory: template
+        run: bun install
+
+      - name: Build and package the plugin
+        working-directory: template
+        run: ./gradlew --no-daemon packageQuestSoundboard
+
+      - name: Assemble the public plugin repository
+        working-directory: template
+        env:
+          PAGES_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+        run: |
+          mkdir -p public/pool
+          cp build/dist/dev.parker.quest-soundboard@0.2.0.zip public/pool/
+          bun run generate-index --dist public/pool --base-url "$PAGES_URL/pool" --out public/index.json
+          cp repo.config.json public/repo.config.json
+          echo "Built repository index:"
+          cat public/index.json
+
+      - name: Publish plugin repository to GitHub Pages branch
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: gh-pages
+          publish_dir: template/public
+          force_orphan: true
