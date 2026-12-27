@@ -2,16 +2,12 @@
   "format": 1,
   "id": "dev.parker.quest-soundboard",
   "name": "QuestSoundboard",
-  "description": "A Quest-friendly soundboard interface prototype. Microphone injection is not implemented.",
+  "description": "QuestSoundboard UI prototype with soundboard and Voice Mod Tuner settings.",
   "author": "Parker",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "dependencies": {
-    "revenge.api": {
-      "version": ">=1"
-    },
-    "discord": {
-      "version": "*"
-    }
+    "revenge.api": { "version": ">=1" },
+    "discord": { "version": "*" }
   },
   "dist": {
     "script": "index.js"
